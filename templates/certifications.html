@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Certifications{% endblock %}
+
+{% block content %}
+<section class="certifications-section">
+    <div class="section-header">
+        <h2>Professional Certifications</h2>
+        <p>Verified credentials validating technical capabilities and dedication to continuous industry learning.</p>
+    </div>
+    
+    <div class="certifications-list">
+        {% for cert in certifications %}
+        <div class="cert-card">
+            <div class="cert-info">
+                <h3>{{ cert.title }}</h3>
+                <div class="cert-meta">
+                    <span>Issued by: <strong>{{ cert.issuer }}</strong></span>
+                    <span>Date: <strong>{{ cert.date }}</strong></span>
+                    {% if cert.credential_id %}
+                    <span>Credential ID: <code>{{ cert.credential_id }}</code></span>
+                    {% endif %}
+                </div>
+            </div>
+            <a href="{{ cert.link }}" class="cert-link" target="_blank" rel="noopener noreferrer">Verify &nearr;</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

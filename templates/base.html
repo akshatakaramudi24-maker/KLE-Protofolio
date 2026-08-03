@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %} | Akshata</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Akshata's professional portfolio showcasing software engineering projects, certifications, skills, and achievements.">
+    <meta name="author" content="Akshata">
+    <!-- Link to unified stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <a href="{{ url_for('main.home') }}">Really Great Site</a>
+        </div>
+        
+        <div class="nav-container">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="{{ url_for('main.home') }}" class="{% if active_page == 'home' %}active{% endif %}">Home</a></li>
+                    <li><a href="{{ url_for('main.about') }}" class="{% if active_page == 'about' %}active{% endif %}">About</a></li>
+                    <li><a href="{{ url_for('main.projects') }}" class="{% if active_page == 'projects' %}active{% endif %}">Projects</a></li>
+                    <li><a href="{{ url_for('main.certifications') }}" class="{% if active_page == 'certifications' %}active{% endif %}">Certifications</a></li>
+                    <li><a href="{{ url_for('main.skills') }}" class="{% if active_page == 'skills' %}active{% endif %}">Skills</a></li>
+                    <li><a href="{{ url_for('main.achievements') }}" class="{% if active_page == 'achievements' %}active{% endif %}">Achievements</a></li>
+                    <li><a href="{{ url_for('main.contact') }}" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Akshata. All rights reserved. Created for educational purposes.</p>
+    </footer>
+
+    <!-- Main JavaScript Link -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

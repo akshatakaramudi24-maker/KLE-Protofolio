@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<section class="skills-section">
+    <div class="section-header">
+        <h2>Technical Expertise</h2>
+        <p>A detailed breakdown of my technical competencies and proficiency levels across different development paradigms.</p>
+    </div>
+    
+    <div class="skills-grid">
+        {% for category_name, skills in categories.items() %}
+        <div class="skills-category">
+            <h3>{{ category_name }}</h3>
+            <div class="skills-list">
+                {% for skill in skills %}
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>{{ skill.name }}</span>
+                        <span>{{ skill.level }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <!-- We inline the style width which will animate on load -->
+                        <div class="skill-progress" style="width: {{ skill.level }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

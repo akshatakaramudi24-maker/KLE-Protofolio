@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <!-- Image block (matches reference image with beige background box offset) -->
+    <div class="hero-image-container">
+        <div class="hero-image-bg-box"></div>
+        <div class="hero-image-wrapper">
+            <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Akshata's Portrait" class="hero-image">
+        </div>
+    </div>
+    
+    <!-- Hero greeting and text content -->
+    <div class="hero-content">
+        <h1>
+            <span>Hi!</span>
+            <span>I'm Akshata</span>
+        </h1>
+        
+        <p>
+            Hey, I'm Akshata. I'm someone who's curious about Software devloper and believes good work starts with good conversations. I spend my days singing, and my best ideas usually come over chai or a late-night walk in Bangalore. This site is where I share education purpose. Thanks for stopping by — let's stay in touch
+        </p>
+        
+        <a href="{{ url_for('main.projects') }}" class="btn-work">View Work</a>
+    </div>
+</section>
+{% endblock %}

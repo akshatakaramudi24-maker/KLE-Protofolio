@@ -1,0 +1,27 @@
+# Render Infrastructure Blueprint Configuration
+# Learn more at: https://render.com/docs/yaml-spec
+services:
+  - type: web
+    name: flask-portfolio-site
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    plan: free # Render Free tier (note: SQLite DB is ephemeral on Free tier)
+    
+    # -------------------------------------------------------------
+    # OPTIONAL: Persistent Storage (Uncomment if using paid tier)
+    # -------------------------------------------------------------
+    # disk:
+    #   name: sqlite-database-storage
+    #   mountPath: /data
+    #   sizeGB: 1
+    
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+        
+      # -------------------------------------------------------------
+      # If using persistent disk, set this value to /data/database.db
+      # -------------------------------------------------------------
+      - key: DATABASE_PATH
+        value: ./database/database.db

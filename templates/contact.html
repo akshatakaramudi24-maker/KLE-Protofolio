@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="section-header">
+        <h2>Let's Stay in Touch</h2>
+        <p>Have an interesting project, job opportunity, or just want to chat over coffee? Drop me a message.</p>
+    </div>
+    
+    <div class="contact-container">
+        <!-- Sidebar with mock details -->
+        <div class="contact-info-sidebar">
+            <div class="contact-info-block">
+                <h3>Location</h3>
+                <p>Bangalore, Karnataka, India</p>
+            </div>
+            
+            <div class="contact-info-block">
+                <h3>Email</h3>
+                <p><a href="mailto:akshata@example.com">akshata@example.com</a></p>
+            </div>
+            
+            <div class="contact-info-block">
+                <h3>Socials</h3>
+                <p style="display: flex; gap: 1.5rem; margin-top: 0.5rem;">
+                    <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">Twitter</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Interactive AJAX Form -->
+        <div class="contact-form-wrapper">
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required placeholder="What is this regarding?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="btn-submit">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

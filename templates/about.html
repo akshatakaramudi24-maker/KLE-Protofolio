@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="section-header">
+        <h2>About Me</h2>
+        <p>A glimpse into my background, work philosophy, and what drives my passion for development.</p>
+    </div>
+    
+    <div class="about-grid">
+        <div class="about-text-container">
+            <p class="about-intro-text">
+                I am a dedicated software developer based in Bangalore, passionate about creating clean, efficient, and user-centric web applications. With a strong background in Python and backend services, I love finding optimal solutions to challenging problems.
+            </p>
+            <p>
+                My development journey is driven by continuous learning and execution. I believe that writing code is not just about making things work, but about writing code that is readable, scalable, and easy to maintain. When I am not writing code, you can find me singing, exploring the vibrant streets of Bangalore, or looking for the perfect cup of chai.
+            </p>
+        </div>
+        
+        <div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem;">Core Principles</h3>
+            <div class="about-bullets-grid">
+                <div class="bullet-card">
+                    <h4>Architecture First</h4>
+                    <p>Creating robust systems using tried-and-tested patterns like MVC to ensure durability and ease of scaling.</p>
+                </div>
+                <div class="bullet-card">
+                    <h4>Performance Minded</h4>
+                    <p>Optimizing database queries and asset delivery for fast load times and a seamless UX.</p>
+                </div>
+                <div class="bullet-card">
+                    <h4>Clean Code</h4>
+                    <p>Writing well-documented, self-explanatory code with strict linting standards and meaningful naming conventions.</p>
+                </div>
+                <div class="bullet-card">
+                    <h4>Collaborative Spirit</h4>
+                    <p>Believing that the best ideas are born out of active discussion, code reviews, and transparent communication.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
